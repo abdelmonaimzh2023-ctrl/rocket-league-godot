@@ -11,8 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Godot 4
-        uses: barichello/godot-ci@v1
-        with:
-          godot-version: "4.2.2.stable"
-          # Add any additional steps here
+      
+      - name: Download Godot 4.2.2 stable
+        run: |
+          wget -q https://godotengine.org/latest/download/stable/ -O Godot_v4.2.2_stape_linux.x86_64.zip
+          unzip -o Godot_v4.2.2_stable_linux.x86_64.zip -d godot
+          export PATH="$PATH:$(pwd)/godot"
+      
+      - name: Make Godot executable
+        run: chmod +x godot/godot
+      
+      - name: Export PCK
+        run: |
+          export PATH="$PATH:$(pwd)/godot"
+          ./godot --headless --export-pck "Rocket League.pck"
+      
+      - name: Export Android APK
+        run: |
+          export PATH="$PATH:$(pwd)/godot"
+          ./godot --headless --export-android "Rocket League.apk"

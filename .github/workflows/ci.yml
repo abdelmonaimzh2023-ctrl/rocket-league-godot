@@ -16,7 +16,9 @@ jobs:
       
       - name: Download Godot 4.2.2 stable
         run: |
-          wget -q https://godotengine.org/latest/download/stable/ -O Godot_v4.2.2_stable_linux.x86_64.zip
+          wget -q https://godotengine.org/article/422-stable-release -O godot_info.html
+          GODOT_URL=$(grep -o 'https://[^\"]*Godot_v4.2.2_stable_linux.x86_64.zip' godot_info.html | head -1)
+          wget -q "$GODOT_URL" -O Godot_v4.2.2_stable_linux.x86_64.zip
           unzip -o Godot_v4.2.2_stable_linux.x86_64.zip -d godot
           export PATH="$PATH:$(pwd)/godot"
       

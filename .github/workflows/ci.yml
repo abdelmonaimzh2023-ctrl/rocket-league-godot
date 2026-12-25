@@ -1,0 +1,18 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Godot 4
+        uses: barichello/godot-ci@v1
+        with:
+          godot-version: "4.2.2.stable"
+          # Add any additional steps here
